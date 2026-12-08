@@ -1,0 +1,25 @@
+# Animation Assets License Notice
+
+The animation frame data in `hooks/clawd400-data-*.ts` is adapted from **Clawd 400** by 风花叶 (khiqwq):
+
+- Source: https://github.com/khiqwq/clawd-400
+- Gallery: https://khiqwq.github.io/clawd-400/
+
+**License: Creative Commons Attribution 4.0 International (CC BY 4.0)**
+https://creativecommons.org/licenses/by/4.0/
+
+## Changes made
+
+- Selected 98 of the 400 animations.
+- Converted each GIF into 40×40 indexed pixel frames (one character per pixel)
+  with the original palette, per-frame durations, and transparency.
+- Removed unused frames that were fully transparent.
+
+You may share and adapt these assets for any purpose, provided you give
+appropriate credit, link to the license, and indicate the changes above.
+
+## Trademarks
+
+The Clawd character and the Claude marks belong to Anthropic. This project is
+an unofficial fan work; the license above does not grant rights to these
+trademarks or the character design.

@@ -1,0 +1,14 @@
+{
+  "name": "clawd-actor-cn-lite",
+  "owner": {
+    "name": "Elroy",
+    "url": "https://github.com/elroylethe"
+  },
+  "plugins": [
+    {
+      "name": "clawd-actor-cn-lite",
+      "source": "./",
+      "description": "Clawd acts out what Claude is doing above the prompt, animated with clawd-400 pixel art"
+    }
+  ]
+}

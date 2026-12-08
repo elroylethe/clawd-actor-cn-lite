@@ -1,0 +1,30 @@
+{
+  "name": "clawd-actor-cn-lite",
+  "version": "0.1.0",
+  "description": "Clawd acts out what Claude is doing above the prompt, animated with clawd-400 pixel art",
+  "author": {
+    "name": "Elroy",
+    "url": "https://github.com/elroylethe"
+  },
+  "homepage": "https://github.com/elroylethe/clawd-actor-cn-lite",
+  "repository": "https://github.com/elroylethe/clawd-actor-cn-lite",
+  "license": "MIT",
+  "keywords": [
+    "mod",
+    "animation",
+    "clawd"
+  ],
+  "userConfig": {
+    "animate": {
+      "type": "boolean",
+      "title": "Clawd acts out each turn",
+      "description": "Off: Clawd stays out of the way while Claude works. /clawd reactions still show.",
+      "required": false,
+      "default": true
+    }
+  },
+  "types": "./types/index.d.ts",
+  "engines": {
+    "claude-code": ">=2.1.299"
+  }
+}
