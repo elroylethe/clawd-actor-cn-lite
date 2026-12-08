@@ -223,10 +223,11 @@ const groundOf = (a: (typeof ANIMS)[number]) => {
   return g
 }
 
-/** 一帧 40x40 像素画转 SVG（同色横排合并成一个 rect，底部裁剪到地面线） */
+/** 一帧 40x40 像素画转 SVG（同一颜色的像素合并成一条 path，底部裁剪到地面线）
+ *  只输出调色板数量个 <path>，比逐行 <rect> 轻一个数量级，绘制器不会因排队超时。 */
 const frameSvg = (a: (typeof ANIMS)[number], frame: { rows: string[] }, size = 60) => {
   const h = groundOf(a) + 1
-  const parts: string[] = []
+  const paths = new Map<string, string>()
   for (let y = 0; y < h; y++) {
     const row = frame.rows[y] ?? ''
     let x = 0
@@ -239,11 +240,13 @@ const frameSvg = (a: (typeof ANIMS)[number], frame: { rows: string[] }, size = 6
       }
       let x2 = x + 1
       while (x2 < 40 && row[x2] === ch) x2++
-      parts.push(`<rect x="${x}" y="${y}" width="${x2 - x}" height="1" fill="${fill}"/>`)
+      const w = x2 - x
+      paths.set(fill, (paths.get(fill) ?? '') + `M${x} ${y}h${w}v1h-${w}z`)
       x = x2
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${Math.round((size * h) / 40)}" viewBox="0 0 40 ${h}" shape-rendering="crispEdges">${parts.join('')}</svg>`
+  const body = [...paths].map(([fill, d]) => `<path d="${d}" fill="${fill}"/>`).join('')
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${Math.round((size * h) / 40)}" viewBox="0 0 40 ${h}" shape-rendering="crispEdges">${body}</svg>`
 }
 const hasPixels = (f: { rows: string[] }) => f.rows.some(r => /[^. ]/.test(r))
 const pixelSvg = (n: number, t: number, size = 60) => {
@@ -443,7 +446,7 @@ export const register: Register = (on, options) => {
             const a = ANIMS[anim]
             return a ? Math.round((clawdSize * (groundOf(a) + 1)) / 40) : clawdSize
           })()}
-          alt=""
+          alt=" "
         />
         {below}
       </Box>

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1] - 2026-12-09
+
+### Fixed
+
+- The stage no longer shows the host's "Picture not drawn yet" placeholder when the SVG painter falls behind. Each frame now renders as one `<path>` per palette colour instead of one `<rect>` per pixel run (up to 273 elements → 12), keeping the painter well inside its 1-second deadline.
+- The stage `alt` is a single space, so a rare late paint shows blank instead of a placeholder caption.
+
 ## [0.1.0] - 2026-12-09
 
 First public release. Based on [clawd-actor](https://github.com/BrianHuang813/clawd-actor) 0.10.0 by Brian Huang (MIT).
